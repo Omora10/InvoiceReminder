@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Composition root: referencia Application e Infrastructure para registrar dependencias. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\InvoiceReminder.Application\InvoiceReminder.Application.csproj" />
+    <ProjectReference Include="..\InvoiceReminder.Infrastructure\InvoiceReminder.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="InvoiceReminder.Api.Tests" />
+  </ItemGroup>
+
+</Project>

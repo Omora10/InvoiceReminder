@@ -3,9 +3,11 @@
     <Project Path="src/InvoiceReminder.Domain/InvoiceReminder.Domain.csproj" />
     <Project Path="src/InvoiceReminder.Application/InvoiceReminder.Application.csproj" />
     <Project Path="src/InvoiceReminder.Infrastructure/InvoiceReminder.Infrastructure.csproj" />
+    <Project Path="src/InvoiceReminder.Api/InvoiceReminder.Api.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/InvoiceReminder.Tests/InvoiceReminder.Tests.csproj" />
+    <Project Path="tests/InvoiceReminder.Api.Tests/InvoiceReminder.Api.Tests.csproj" />
     <Project Path="tests/InvoiceReminder.Infrastructure.Tests/InvoiceReminder.Infrastructure.Tests.csproj" />
   </Folder>
 </Solution>
