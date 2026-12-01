@@ -1,0 +1,38 @@
+<main class="login">
+  <form class="card login__card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <h1>Invoice Reminder</h1>
+    <p class="muted">Inicia sesión para ver las facturas y ejecutar los recordatorios.</p>
+
+    <label class="field">
+      <span>Usuario</span>
+      <input formControlName="username" autocomplete="username" [attr.aria-invalid]="showErrors('username')" />
+      @if (showErrors('username')) {
+        <small class="field__error" role="alert">
+          @if (form.controls.username.hasError('required')) { El usuario es obligatorio. }
+          @else if (form.controls.username.hasError('maxlength')) { Máximo {{ rules.usernameMaxLength }} caracteres. }
+          @else if (form.controls.username.hasError('pattern')) { Solo letras, números, punto, guion y guion bajo. }
+        </small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Contraseña</span>
+      <input formControlName="password" type="password" autocomplete="current-password" [attr.aria-invalid]="showErrors('password')" />
+      @if (showErrors('password')) {
+        <small class="field__error" role="alert">
+          @if (form.controls.password.hasError('required')) { La contraseña es obligatoria. }
+          @else if (form.controls.password.hasError('minlength')) { Mínimo {{ rules.passwordMinLength }} caracteres. }
+          @else if (form.controls.password.hasError('maxlength')) { Máximo {{ rules.passwordMaxLength }} caracteres. }
+        </small>
+      }
+    </label>
+
+    @if (serverError(); as message) {
+      <p class="alert alert--error" role="alert">{{ message }}</p>
+    }
+
+    <button type="submit" class="btn btn--primary" [disabled]="submitting()">
+      {{ submitting() ? 'Entrando…' : 'Entrar' }}
+    </button>
+  </form>
+</main>

@@ -1,0 +1,84 @@
+<section class="card">
+  <div class="card__head">
+    <h2>Facturas</h2>
+    <span class="muted">{{ totalCount() }} en total</span>
+  </div>
+
+  <form class="filters" [formGroup]="form" (ngSubmit)="applyFilters()" novalidate>
+    <label class="field">
+      <span>Cliente</span>
+      <select formControlName="customerId">
+        <option value="">Todos</option>
+        @for (customer of customers(); track customer.customerId) {
+          <option [value]="customer.customerId">{{ customer.customerName }} ({{ customer.invoiceCount }})</option>
+        }
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Estado</span>
+      <select formControlName="status">
+        <option value="">Todos</option>
+        @for (status of statuses; track status) {
+          <option [value]="status">{{ status }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="field">
+      <span>N.º de factura</span>
+      <input formControlName="invoiceNumber" placeholder="FAC-10" />
+      @if (form.controls.invoiceNumber.invalid && form.controls.invoiceNumber.touched) {
+        <small class="field__error" role="alert">
+          @if (form.controls.invoiceNumber.hasError('pattern')) { Solo letras, números y guiones. }
+          @else { Máximo {{ rules.invoiceNumberMaxLength }} caracteres. }
+        </small>
+      }
+    </label>
+
+    <div class="filters__actions">
+      <button type="submit" class="btn btn--primary">Filtrar</button>
+      <button type="button" class="btn" (click)="clearFilters()">Limpiar</button>
+    </div>
+  </form>
+
+  @if (error(); as message) {
+    <p class="alert alert--error" role="alert">{{ message }}</p>
+  }
+
+  <div class="table-wrap" [class.is-loading]="loading()">
+    <table>
+      <thead>
+        <tr>
+          <th>Factura</th><th>Cliente</th><th>Correo</th><th class="num">Monto</th>
+          <th>Vence</th><th>Estado</th><th>Último recordatorio</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (invoice of invoices(); track invoice.id) {
+          <tr>
+            <td>{{ invoice.invoiceNumber }}</td>
+            <td>{{ invoice.customerName }}</td>
+            <td>{{ invoice.customerEmail }}</td>
+            <td class="num">{{ invoice.amount | currency: invoice.currency : 'symbol-narrow' : '1.2-2' }}</td>
+            <td>{{ invoice.dueDate | date: 'mediumDate' }}</td>
+            <td><app-status-badge [status]="invoice.status" /></td>
+            <td>
+              @if (invoice.lastReminder; as reminder) {
+                {{ reminder.type | reminderType }} · {{ reminder.sentAt | date: 'short' }}
+              } @else { <span class="muted">—</span> }
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7" class="empty">{{ loading() ? 'Cargando…' : 'No hay facturas con esos filtros.' }}</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pager">
+    <button type="button" class="btn" (click)="goTo(page() - 1)" [disabled]="page() <= 1">‹ Anterior</button>
+    <span class="muted">Página {{ page() }} de {{ totalPages() || 1 }}</span>
+    <button type="button" class="btn" (click)="goTo(page() + 1)" [disabled]="page() >= totalPages()">Siguiente ›</button>
+  </div>
+</section>
