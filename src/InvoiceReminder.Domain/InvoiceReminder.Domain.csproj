@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Núcleo del negocio: sin referencias a proyectos ni paquetes externos. -->
+
+</Project>

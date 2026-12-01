@@ -1,0 +1,25 @@
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+.vs/
+.idea/
+
+# Configuración local y secretos (nunca versionar)
+.env
+appsettings.*.local.json
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Compilación de Angular publicada dentro de la API (se genera con npm run build)
+src/InvoiceReminder.Api/wwwroot/

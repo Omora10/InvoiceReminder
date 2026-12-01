@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <!-- Versiones estables consultadas en nuget.org (noviembre 2026). Incluyen recursos net8.0,
+       compatibles hacia adelante con net10.0. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <PackageReference Include="Moq" Version="4.21.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!-- Los tests cubren reglas de negocio y orquestación; Infrastructure se simula con Moq. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\InvoiceReminder.Domain\InvoiceReminder.Domain.csproj" />
+    <ProjectReference Include="..\..\src\InvoiceReminder.Application\InvoiceReminder.Application.csproj" />
+  </ItemGroup>
+
+</Project>
