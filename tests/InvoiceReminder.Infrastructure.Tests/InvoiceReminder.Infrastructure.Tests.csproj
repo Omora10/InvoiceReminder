@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <!-- Mismas versiones de prueba que InvoiceReminder.Tests. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!--
+    Pruebas de Infrastructure. Las de mapeo y registro de dependencias no necesitan MongoDB.
+    Las de integración se ejecutan contra un MongoDB real solo si se define la variable de
+    entorno INVOICEREMINDER_TEST_MONGODB; si no, se marcan como omitidas.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\InvoiceReminder.Infrastructure\InvoiceReminder.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

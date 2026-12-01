@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Implementaciones de MongoDB y SMTP. Los paquetes se agregan en las fases 3 y 4. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\InvoiceReminder.Application\InvoiceReminder.Application.csproj" />
+  </ItemGroup>
+
+  <!-- Fase 3: persistencia en MongoDB y configuración por opciones.
+       Microsoft.Extensions.Logging.Abstractions llega como dependencia transitiva (NU1510). -->
+  <ItemGroup>
+    <PackageReference Include="MailKit" Version="5.0.0" />
+    <PackageReference Include="MongoDB.Driver" Version="3.14.1" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="InvoiceReminder.Infrastructure.Tests" />
+  </ItemGroup>
+
+</Project>
